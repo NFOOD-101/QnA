@@ -88,7 +88,7 @@
 .nfm{position:fixed;inset:0;z-index:1000;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;font-family:"Noto Sans KR","Noto Sans",-apple-system,system-ui,sans-serif}
 .nfm-open .nfm{opacity:1;visibility:visible}
 .nfm-in{max-width:560px;margin:0 auto;padding:78px 30px 40px}
-.nfm-home{display:inline-block;font-size:13px;font-weight:800;line-height:1;letter-spacing:.12em;color:#6e6e73;text-decoration:none;margin:0 0 22px}
+.nfm-home{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px;font-weight:800;line-height:1;letter-spacing:.1em;color:#1d1d1f;text-decoration:none;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.1);width:100%}.nfm-home:hover{color:#6e6e73}.nfm-home svg{flex:none}
 .nfm ul{list-style:none;margin:0;padding:0}
 .nfm li{opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .35s}
 .nfm-open .nfm li{opacity:1;transform:none}
@@ -102,7 +102,7 @@
 <button class="nfm-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nfm"><i></i></button>
 <div class="nfm" id="nfm" role="dialog" aria-label="Menu">
   <div class="nfm-in">
-    <a class="nfm-home" href="https://nfood-101.github.io/">NFOOD</a>
+    <a class="nfm-home" href="https://nfood-101.github.io/" aria-label="NFOOD Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>NFOOD</a>
     <ul>
       <li><a href="https://nfood-101.github.io/PIUM/">PIUM</a></li>
       <li><a href="https://nfood-101.github.io/Halal/">Halal</a></li>
