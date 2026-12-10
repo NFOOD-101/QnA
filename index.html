@@ -6,83 +6,73 @@
 <title>튀르키예 전시회 Q&amp;A</title>
 <meta name="claude:search" content="A trilingual (Korean, English, Turkish) FAQ page for trade fair booth consultations about jelly stick products and OEM/ODM manufacturing. Visitors search questions, switch languages, and expand accordion answers grouped by topic, plus a reference price table. Clean card-style FAQ layout with sticky search bar and category chips.">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f6f4f0; --card:#fff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
-    --accent:#b4232c; --accent-soft:#fbeaea; --ko:#1f4fa3; --en:#2f6b3a; --tr:#b4232c;
-    --warn:#8a5a00; --warn-bg:#fff4dc;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
-  header{background:#fff;border-bottom:1px solid var(--line)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  .hero{padding:28px 0 18px}
-  .hero h1{margin:0 0 4px;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em}
-  .hero .meta{color:var(--muted);font-size:14px}
-  .notes{margin:14px 0 0;padding:12px 14px;background:var(--warn-bg);border-radius:10px;font-size:13.5px;color:var(--warn)}
-  .notes p{margin:2px 0}
-  .bar{position:sticky;top:0;z-index:10;background:rgba(246,244,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .bar .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .search{flex:1;min-width:200px;position:relative}
-  .search input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
-  .search input:focus{outline:2px solid var(--accent);border-color:transparent}
-  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .seg button{border:0;background:none;padding:10px 12px;font-size:14px;cursor:pointer;color:var(--muted);font-weight:600}
-  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;font-weight:600;color:var(--ink)}
-  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--link:#0066cc;
+    --sans:"Noto Sans KR","Noto Sans",-apple-system,system-ui,"Segoe UI",sans-serif}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+  .wrap{max-width:560px;margin:0 auto;padding:0 18px}
+  header{background:#fff}
+  .hero{padding:66px 18px 30px;text-align:center}
+  .hero h1{margin:0;font:800 44px/1.1 var(--sans);letter-spacing:-.025em}
+  .hero .meta{margin:8px 0 0;font-size:18px;color:var(--muted)}
+  body .bar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.07);padding-left:0!important}
+  .bar .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;gap:8px;align-items:center}
+  .row.top{padding-left:52px}
+  .search{flex:1;position:relative}
+  .search input{width:100%;height:42px;padding:0 14px;border:0;border-radius:12px;font:16px var(--sans);background:#ececf0;color:var(--ink);-webkit-appearance:none}
+  .search input:focus{outline:2px solid var(--link);outline-offset:0}
+  .row.ctl{justify-content:space-between}
+  .seg{display:inline-flex;border:1px solid #d2d2d7;border-radius:999px;padding:3px}
+  .seg button{border:0;background:none;min-height:34px;padding:0 12px;font:500 13.5px var(--sans);cursor:pointer;color:var(--ink);border-radius:999px}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:700}
+  .btn{border:0;background:none;min-height:40px;padding:0 4px;font:500 14px var(--sans);cursor:pointer;color:var(--link)}
+  .chips{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px}
   .chips::-webkit-scrollbar{display:none}
-  .chips a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
-  .chips a:hover{border-color:var(--accent);color:var(--accent)}
-  main{padding:10px 0 60px}
-  section{scroll-margin-top:140px;margin-top:28px}
-  section>h2{font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
-  section>h2 .count{font-size:13px;color:var(--muted);font-weight:500}
-  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
-  .qa summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .chips a{flex:none;text-decoration:none;color:var(--muted);font-size:13.5px;font-weight:500;white-space:nowrap;padding:4px 0}
+  .chips a:hover{color:var(--ink)}
+  main{padding:8px 18px 60px}
+  section{scroll-margin-top:150px;margin-top:40px}
+  section>h2{font:800 26px/1.25 var(--sans);letter-spacing:-.02em;margin:0 0 14px;display:flex;align-items:baseline;gap:8px}
+  section>h2 .count{font-size:14px;color:var(--muted);font-weight:500}
+  .qa{background:var(--card);border-radius:18px;margin-bottom:10px;overflow:hidden}
+  .qa summary{list-style:none;cursor:pointer;padding:18px 18px;display:flex;gap:12px;align-items:flex-start}
   .qa summary::-webkit-details-marker{display:none}
-  .num{flex:none;min-width:30px;height:24px;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-  .qtext{flex:1;font-weight:650;font-size:16px}
-  .qtext .sub{display:block;font-weight:500;font-size:14px;color:var(--muted)}
-  .chev{flex:none;transition:transform .15s;color:var(--muted);margin-top:2px}
+  .qa summary:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:18px}
+  .num{flex:none;min-width:26px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+  .qtext{flex:1;font-weight:700;font-size:16.5px;line-height:1.45}
+  .qtext .sub{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+  .chev{flex:none;transition:transform .2s;color:var(--muted);margin-top:3px}
   .qa[open] .chev{transform:rotate(180deg)}
-  .body{padding:0 16px 14px 58px;display:grid;gap:10px}
-  .lang{border-left:3px solid var(--line);padding:2px 0 2px 12px}
-  .lang .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .lang .q{font-weight:600;font-size:14.5px}
-  .lang .a{font-size:15.5px}
-  .lang.ko{border-color:var(--ko)} .lang.ko .tag{color:var(--ko)}
-  .lang.en{border-color:var(--en)} .lang.en .tag{color:var(--en)}
-  .lang.tr{border-color:var(--tr)} .lang.tr .tag{color:var(--tr)}
-  body.single .lang{border-left:0;padding-left:0}
-  body.single .lang .tag{display:none}
-  body.single .lang .a{font-size:18px}
-  body.single .lang .q{display:none}
+  .body{padding:0 18px 20px 56px;display:grid;gap:14px}
+  .lang{border-top:1px solid var(--line);padding-top:12px}
+  .lang:first-child{border-top:0;padding-top:0}
+  .lang .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .lang .q{font-weight:600;font-size:14px;color:var(--muted)}
+  .lang .a{font-size:16px}
+  body.single .lang{border-top:0;padding-top:0}
+  body.single .lang .tag,body.single .lang .q{display:none}
+  body.single .lang .a{font-size:17px}
   mark{background:#ffe48a;padding:0 1px;border-radius:2px}
   .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
-  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  th{background:#faf8f4;font-size:13px;color:var(--muted);font-weight:700}
-  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  tr.flag td{background:var(--warn-bg)}
-  .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-weight:600}
-  .tablewrap{overflow-x:auto}
-  .small{font-size:13px;color:var(--muted);margin:0 0 10px}
-  .ask{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .ask li{list-style:none;display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
-  .ask li:last-child{border-bottom:0}
-  .ask ol{margin:0;padding:0}
-  .ask .l{grid-column:2;font-size:14.5px}
-  .ask .l.ko{font-weight:650;font-size:15.5px}
-  .ask .l.en{color:var(--en)} .ask .l.tr{color:var(--tr)}
-  body.lang-ko .ask .l:not(.ko), body.lang-en .ask .l:not(.en), body.lang-tr .ask .l:not(.tr){display:none}
-  body.lang-en .ask .l.en, body.lang-tr .ask .l.tr{font-size:17px;font-weight:600}
-  .totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 0 40px}
-  @media (max-width:600px){ .body{padding-left:16px} .seg button{padding:9px 9px} }
-  @media print{ .bar,.totop{display:none} .qa{break-inside:avoid} .qa .body{display:grid!important} }
+  .small{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .plist{list-style:none;margin:0;padding:0;background:#fff;border-radius:18px;overflow:hidden}
+  .plist li{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+  .plist li:first-child{border-top:0}
+  .plist .nm{font-weight:700;font-size:15.5px;display:block}
+  .plist .cat{font-size:13px;color:var(--muted);display:block}
+  .plist .pr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;font-size:15.5px}
+  .plist .pr small{display:block;font-weight:400;font-size:12.5px;color:var(--muted);white-space:normal;max-width:140px}
+  .totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+  footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
+  @media print{ .bar,.totop,.nfm-btn{display:none} .qa{break-inside:avoid} }
 </style>
+
 </head>
 <body>
 <!-- NFOOD 메뉴 START : <body ...> 줄 바로 아래에 이 덩어리 전체를 붙여 넣으세요 -->
@@ -108,7 +98,6 @@
 .nfm li a[aria-current=page]::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1d1d1f;margin-left:10px;vertical-align:middle}
 .nfm-open{overflow:hidden}
 .bar{padding-left:64px!important}
-:root{--nfm-left:max(10px,calc(50% - 470px))}.bar{padding-left:0!important}.hero h1{padding-left:52px}.bar .wrap{padding-left:66px}.nfm-in{max-width:960px}
 </style>
 <button class="nfm-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nfm"><i></i></button>
 <div class="nfm" id="nfm" role="dialog" aria-label="Menu">
@@ -135,15 +124,18 @@
 <!-- NFOOD 메뉴 END -->
 
 <header>
-  <div class="wrap hero">
-    <h1>튀르키예 전시회 Q&amp;A</h1>
+  <div class="hero">
+    <h1>Q&amp;A</h1>
+    <p class="meta">튀르키예 전시회</p>
   </div>
 </header>
 
 <div class="bar">
   <div class="wrap">
-    <div class="row">
+    <div class="row top">
       <div class="search"><input id="q" type="search" placeholder="검색 (한국어 · English · Türkçe)" autocomplete="off"></div>
+    </div>
+    <div class="row ctl">
       <div class="seg" id="langs" role="group" aria-label="언어">
         <button data-l="all" aria-pressed="true">전체</button>
         <button data-l="ko" aria-pressed="false">한국어</button>
@@ -370,9 +362,7 @@ function build(){
     if (s.table){
       html += `<section id="${s.id}" data-static><h2>${esc(s.title)}</h2>
         <p class="small">※ 뷰티·키즈 젤리는 미 달러(USD) 기준 예상가, 할랄 젤리는 원화(KRW) 기준입니다. PIUM은 인체적용시험 완료 후 가격 책정 예정.</p>
-        <div class="tablewrap"><table><thead><tr><th>구분</th><th>제품명</th><th>포장 구성</th><th>참고가(US$)</th><th>참고가(KR₩)</th><th>비고</th></tr></thead><tbody>
-        ${PRICES.map(r=>`<tr class="${r[5].includes("확인")?"flag":""}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]?`<span class="pill">${r[5]}</span>`:""}</td></tr>`).join("")}
-        </tbody></table></div></section>`;
+        <ul class="plist">${PRICES.map(r=>`<li><div><span class="nm">${r[1]}</span><span class="cat">${r[0]} · ${r[2]}</span></div><div class="pr">${r[3]!=="—"?"US$ "+r[3]:(r[4]!=="—"?"₩ "+r[4]:"—")}${r[5]?`<small>${r[5]}</small>`:""}</div></li>`).join("")}</ul></section>`;
       continue;
     }
     if (s.ask){
