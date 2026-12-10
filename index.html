@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>튀르키예 전시회 Q&A</title>
+<meta name="description" content="Nfood Co., Ltd. 튀르키예 전시회 Q&A · Trade fair FAQ in Korean, English and Turkish (jelly sticks, OEM/ODM).">
+<meta property="og:title" content="Nfood · 튀르키예 전시회 Q&A">
+<meta property="og:description" content="한국어 · English · Türkçe FAQ for jelly stick products and OEM/ODM manufacturing.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4232c'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3EQ%26A%3C/text%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --bg:#f6f4f0; --card:#fff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+    --accent:#b4232c; --accent-soft:#fbeaea; --ko:#1f4fa3; --en:#2f6b3a; --tr:#b4232c;
+    --warn:#8a5a00; --warn-bg:#fff4dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+  header{background:#fff;border-bottom:1px solid var(--line)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  .hero{padding:28px 0 18px}
+  .hero h1{margin:0 0 4px;font-size:clamp(22px,4vw,30px);letter-spacing:-.02em}
+  .hero .meta{color:var(--muted);font-size:14px}
+  .notes{margin:14px 0 0;padding:12px 14px;background:var(--warn-bg);border-radius:10px;font-size:13.5px;color:var(--warn)}
+  .notes p{margin:2px 0}
+  .bar{position:sticky;top:0;z-index:10;background:rgba(246,244,240,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .bar .wrap{padding-top:10px;padding-bottom:10px;display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .search{flex:1;min-width:200px;position:relative}
+  .search input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+  .search input:focus{outline:2px solid var(--accent);border-color:transparent}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{border:0;background:none;padding:10px 12px;font-size:14px;cursor:pointer;color:var(--muted);font-weight:600}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;font-weight:600;color:var(--ink)}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+  .chips a:hover{border-color:var(--accent);color:var(--accent)}
+  main{padding:10px 0 60px}
+  section{scroll-margin-top:140px;margin-top:28px}
+  section>h2{font-size:19px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+  section>h2 .count{font-size:13px;color:var(--muted);font-weight:500}
+  .qa{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+  .qa summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .qa summary::-webkit-details-marker{display:none}
+  .num{flex:none;min-width:30px;height:24px;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .qtext{flex:1;font-weight:650;font-size:16px}
+  .qtext .sub{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+  .chev{flex:none;transition:transform .15s;color:var(--muted);margin-top:2px}
+  .qa[open] .chev{transform:rotate(180deg)}
+  .body{padding:0 16px 14px 58px;display:grid;gap:10px}
+  .lang{border-left:3px solid var(--line);padding:2px 0 2px 12px}
+  .lang .tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .lang .q{font-weight:600;font-size:14.5px}
+  .lang .a{font-size:15.5px}
+  .lang.ko{border-color:var(--ko)} .lang.ko .tag{color:var(--ko)}
+  .lang.en{border-color:var(--en)} .lang.en .tag{color:var(--en)}
+  .lang.tr{border-color:var(--tr)} .lang.tr .tag{color:var(--tr)}
+  body.single .lang{border-left:0;padding-left:0}
+  body.single .lang .tag{display:none}
+  body.single .lang .a{font-size:18px}
+  body.single .lang .q{display:none}
+  mark{background:#ffe48a;padding:0 1px;border-radius:2px}
+  .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#faf8f4;font-size:13px;color:var(--muted);font-weight:700}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.flag td{background:var(--warn-bg)}
+  .pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-weight:600}
+  .tablewrap{overflow-x:auto}
+  .small{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .ask{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .ask li{list-style:none;display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .ask li:last-child{border-bottom:0}
+  .ask ol{margin:0;padding:0}
+  .ask .l{grid-column:2;font-size:14.5px}
+  .ask .l.ko{font-weight:650;font-size:15.5px}
+  .ask .l.en{color:var(--en)} .ask .l.tr{color:var(--tr)}
+  body.lang-ko .ask .l:not(.ko), body.lang-en .ask .l:not(.en), body.lang-tr .ask .l:not(.tr){display:none}
+  body.lang-en .ask .l.en, body.lang-tr .ask .l.tr{font-size:17px;font-weight:600}
+  .totop{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px 0 40px}
+  @media (max-width:600px){ .body{padding-left:16px} .seg button{padding:9px 9px} }
+  @media print{ .bar,.totop{display:none} .qa{break-inside:avoid} .qa .body{display:grid!important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <h1>튀르키예 전시회 Q&amp;A</h1>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="row">
+      <div class="search"><input id="q" type="search" placeholder="검색 (한국어 · English · Türkçe)" autocomplete="off"></div>
+      <div class="seg" id="langs" role="group" aria-label="언어">
+        <button data-l="all" aria-pressed="true">전체</button>
+        <button data-l="ko" aria-pressed="false">한국어</button>
+        <button data-l="en" aria-pressed="false">EN</button>
+        <button data-l="tr" aria-pressed="false">TR</button>
+      </div>
+      <button class="btn" id="toggleAll">모두 펼치기</button>
+    </div>
+    <nav class="chips" id="chips"></nav>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+<div class="wrap empty" id="empty">검색 결과가 없습니다.</div>
+<footer>Nfood Co., Ltd. · 튀르키예 전시회 Q&amp;A</footer>
+<button class="totop" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="맨 위로">↑</button>
+
+<script>
+const SECTIONS = [
+ {id:"pium", title:"PIUM (이레네, 아이글레)", items:[
+  [43,"어떤 제품인가요?","이레네는 갱년기 여성 건강을, 아이글레는 피부 건강을 고려해 개발한 제품입니다.",
+   "What are these products?","Irene was developed with women’s health during menopause in mind, and Eigle was developed with skin health in mind.",
+   "Bunlar ne tür ürünler?","Irene menopoz dönemindeki kadınların sağlığı, Eigle ise cilt sağlığı göz önünde bulundurularak geliştirilmiştir."],
+  [44,"다른 제품과 차별점은 무엇인가요?","이레네는 홍삼농축액 265 mg, 아이글레는 콜라겐 3,000 mg을 함유합니다. 각각 당사 제조 기술로 구현할 수 있는 최대 함량입니다.",
+   "What sets these products apart?","Irene contains 265 mg of red ginseng concentrate, and Eigle contains 3,000 mg of collagen. These are the highest amounts we can achieve with our manufacturing technology for each product.",
+   "Bu ürünleri diğerlerinden ayıran özellik nedir?","Irene 265 mg kırmızı ginseng konsantresi, Eigle ise 3.000 mg kolajen içerir. Bunlar her ürün için üretim teknolojimizle ulaşabildiğimiz en yüksek miktarlardır."],
+  [45,"PIUM의 인체적용시험은 어디까지 진행됐나요?","현재 시험을 진행 중이며, 2026년 말 종료 예정입니다. 구체적인 출시 시점은 시험 종료 후 확인하겠습니다.",
+   "What is the status of the PIUM studies in humans?","The studies are underway and are expected to finish by the end of 2026. We’ll confirm the launch timing once the studies are complete.",
+   "PIUM için insanlar üzerinde yürütülen çalışmalar ne aşamada?","Çalışmalar devam ediyor ve 2026 yılı sonunda tamamlanması bekleniyor. Çalışmalar tamamlandıktan sonra piyasaya çıkış tarihini teyit edeceğiz."]
+ ]},
+ {id:"halal", title:"할랄 젤리 (홍삼, 흑마늘, 퀸즈)", items:[
+  [40,"어떤 할랄 인증 젤리가 있나요?","홍삼, 흑마늘, 퀸즈 젤리가 있습니다.",
+   "Which halal-certified jellies do you offer?","We offer Red Ginseng, Black Garlic and Queen’s Choice jellies.",
+   "Hangi helal sertifikalı jel ürünlerini sunuyorsunuz?","Kırmızı ginseng, siyah sarımsak ve Queen’s Choice jel ürünleri sunuyoruz."],
+  [41,"퀸즈는 어떤 제품인가요?","여성 건강을 콘셉트로 개발한 젤리 제품입니다.",
+   "What is Queen's Choice?","It is a jelly product developed with women's health in mind.",
+   "Queen's Choice nasıl bir üründür?","Kadın sağlığı göz önünde bulundurularak geliştirilmiş bir jel ürünüdür."],
+  [42,"홍삼이나 흑마늘 특유의 맛이 강하지 않나요?","젤리 형태로 맛있고 간편하게 섭취할 수 있도록 개발했습니다. 직접 시식해 보셔도 됩니다.",
+   "Do they have a strong ginseng or garlic taste?","They are formulated to be tasty and easy to consume. You're welcome to try them.",
+   "Ginseng veya sarımsak tadı çok yoğun mu?","Lezzetli ve kolay tüketilebilir olacak şekilde geliştirilmiştir. Tadına bakabilirsiniz."]
+ ]},
+ {id:"company", title:"회사 소개와 생산 역량", items:[
+  [1,"귀사는 어떤 회사인가요?","한국의 OEM/ODM 제조기업으로, 젤리 스틱·액상 스틱·건강기능식품 등을 생산합니다.",
+   "What kind of company are you?","We’re a Korean OEM/ODM manufacturer of jelly sticks, liquid sticks and functional health foods.",
+   "Şirketiniz ne tür bir şirkettir?","Jel stick, sıvı stick ve fonksiyonel gıda üreten Güney Koreli bir OEM/ODM firmasıyız."],
+  [2,"제조 경력과 강점은 무엇인가요?","1998년에 창업했으며, 27년의 제조 경험과 맞춤 개발·품질관리 역량을 갖추고 있습니다.",
+   "What is your manufacturing experience, and what are your strengths?","We were founded in 1998 and have 27 years of manufacturing experience, with expertise in custom development and quality control.",
+   "Üretim deneyiminiz ve güçlü yönleriniz nelerdir?","1998’de kurulan firmamız 27 yıllık üretim deneyimine, özel ürün geliştirme ve kalite kontrol yetkinliğine sahiptir."],
+  [3,"공장이 어디에 있나요?","한국에 자체 생산공장을 운영합니다.",
+   "Where is your factory?","We operate our own factory in South Korea.",
+   "Fabrikanız nerede?","Güney Kore'de kendi fabrikamız var."],
+  [4,"일일 생산량은 얼마인가요?","약 30만 포입니다. 제품 및 일정에 따라 달라집니다.",
+   "What is your daily production capacity?","Approximately 300,000 sticks, depending on the product and schedule.",
+   "Günlük üretim kapasiteniz nedir?","Ürün ve programa bağlı olarak yaklaşık 300.000 stick."]
+ ]},
+ {id:"dev", title:"제품 개발과 연구 역량", items:[
+  [5,"원하는 원료와 컨셉으로 개발 가능한가요?","원료 적합성과 배합 가능성을 검토합니다.",
+   "Can you develop a custom formulation for us?","Yes. We'll check whether the ingredients are suitable and whether the formulation is feasible.",
+   "Bize özel bir formül geliştirebilir misiniz?","Evet. Hammaddelerin uygunluğunu ve formülün üretime elverişli olup olmadığını değerlendiririz."],
+  [6,"어떤 기능성 제품을 개발할 수 있나요?","이너뷰티, 에너지, 식이섬유 등 다양한 콘셉트를 검토합니다.",
+   "What functional products can you develop?","We consider beauty, energy, fiber and other concepts.",
+   "Hangi fonksiyonel ürünleri geliştirebilirsiniz?","Güzellik, enerji, lif ve diğer ürün konseptlerini değerlendirebiliriz."],
+  [7,"지정 원료 사용이 가능한가요?","원료 규격과 생산 적합성을 검토한 뒤 사용 여부를 안내합니다. 원료를 직접 공급해 주실 수 있다면 함께 검토하겠습니다.",
+   "Can you use our specified ingredients?","We’ll review the ingredient specifications and suitability for production. If you can supply the ingredients, we can consider that option as well.",
+   "Belirlediğimiz hammaddeleri kullanabilir misiniz?","Hammaddelerin teknik özelliklerini ve üretime uygunluğunu inceleriz. Hammaddeleri siz tedarik edebiliyorsanız bu seçeneği de değerlendirebiliriz."],
+  [8,"벤치마킹 제품과 유사하게 개발할 수 있나요?","참고 제품을 공유해 주시면 유사한 제품을 자체 배합으로 개발할 수 있는지 검토하겠습니다.",
+   "Can you develop a product similar to our benchmark?","If you share a reference product, we’ll assess whether we can develop a similar product using our own formulation.",
+   "Referans ürünümüze benzer bir ürün geliştirebilir misiniz?","Referans ürünü bizimle paylaşırsanız benzer bir ürünü kendi formülümüzle geliştirip geliştiremeyeceğimizi değerlendiririz."],
+  [9,"자체 연구개발팀이 있나요?","자체 연구개발 및 품질관리 역량을 갖추고 있습니다.",
+   "Do you have an in-house R&D team?","Yes, we have in-house R&D and quality control capabilities.",
+   "Kendi Ar-Ge ekibiniz var mı?","Evet, kendi Ar-Ge ve kalite kontrol altyapımız var."],
+  [10,"개발을 시작하려면 무엇이 필요한가요?","제품 콘셉트, 희망 원료와 함량, 스틱 중량, 포장 사양, 예상 주문량을 알려주세요.",
+   "What do you need to start development?","Please share your product concept, preferred ingredients and amounts, stick weight, packaging specifications and estimated order quantity.",
+   "Geliştirmeye başlamak için ne gerekiyor?","Ürün konseptini, tercih ettiğiniz bileşenleri ve miktarlarını, stick gramajını, ambalaj özelliklerini ve tahmini sipariş adedini paylaşın."]
+ ]},
+ {id:"moq", title:"MOQ·주문 및 가격", items:[
+  [11,"최소 주문 수량은 얼마인가요?","배합별 3면 실링 6만 포, 배면 실링 6만 포입니다.",
+   "What is your MOQ?","The MOQ per formulation is 60,000 sticks for three-side-sealed packs and 60,000 sticks for back-sealed packs.",
+   "Minimum sipariş miktarınız nedir?","Formül başına minimum sipariş miktarı, üç kenarı kapalı ambalajda 60.000, arka dikişli ambalajda 60.000 adettir."],
+  [12,"초도 주문이나 시장 테스트용으로 MOQ보다 적게 구매할 수 있나요?","기존 제품은 재고를 확인해 소량 샘플 구매 가능 여부를 안내합니다. 1만 포 등 MOQ 미만의 별도 생산은 생산 조건과 비용을 검토한 뒤 가능 여부를 알려드립니다.",
+   "Can I buy below the MOQ for an initial order or market test?","We’ll check stock for small sample purchases. For a separate production run below the MOQ, such as 10,000 sticks, we’ll confirm feasibility after reviewing production conditions and costs.",
+   "İlk sipariş veya pazar testi için minimum miktarın altında alım yapabilir miyiz?","Az miktarda numune alımı için stok durumunu kontrol ederiz. 10.000 stick gibi minimumun altında ayrı bir üretim talebinde, üretim koşullarını ve maliyetleri değerlendirip bilgi veririz."],
+  [13,"제품 가격은 어떻게 확인하나요?","전시 제품의 수출 단가는 제품별로 다르며, PIUM 가격은 확정 후 안내합니다. 맞춤 제품은 배합과 규격을 확정한 뒤 포당 견적을 드립니다. 목표 단가가 있으면 원료와 사양을 조정할 수 있는지 검토합니다.",
+   "How can we get pricing?","Export prices vary by product. We’ll share PIUM pricing once finalized. For custom products, we quote per stick once the formula and specifications are set. If you have a target price, we can review ingredient and specification options.",
+   "Fiyat bilgisi nasıl alabiliriz?","İhracat fiyatları ürüne göre değişir. PIUM fiyatı kesinleşince paylaşılır. Özel ürünlerde formül ve teknik özellikler netleşince stick başına teklif veririz. Hedef fiyatınız varsa hammadde ve ürün özellikleri için seçenekleri değerlendiririz."],
+  [14,"결제 조건은 무엇인가요?","계약 시 협의합니다.",
+   "What are your payment terms?","We'll agree on payment terms when we work out the contract.",
+   "Ödeme koşullarınız nelerdir?","Sözleşmede karşılıklı belirlenir."],
+  [15,"여러 제품을 한 번에 주문할 수 있나요?","품목별 최소 주문 수량을 충족하면 가능합니다. 세부 조건은 협의합니다.",
+   "Can we mix different products in one order?","Yes, as long as you meet the minimum order quantity for each SKU. We can discuss the details.",
+   "Farklı ürünleri tek siparişte alabilir miyiz?","Evet, her ürün için minimum sipariş miktarı karşılanırsa mümkündür. Ayrıntıları birlikte görüşebiliriz."]
+ ]},
+ {id:"price", title:"전시 제품별 참고 가격표", table:true},
+ {id:"sample", title:"샘플 및 생산 일정", items:[
+  [16,"기존 샘플을 받을 수 있나요?","재고 확인 후 제공 가능합니다.",
+   "Can we receive existing samples?","Yes, subject to availability.",
+   "Mevcut numuneleri alabilir miyiz?","Evet, stok durumuna bağlı olarak."],
+  [17,"맞춤 샘플 제작이 가능한가요?","배합비 확정 이후에 진행합니다.",
+   "Can you make custom samples?","We prepare custom samples once the formulation is finalized.",
+   "Özel numune hazırlayabilir misiniz?","Formül kesinleştikten sonra özel numuneleri hazırlarız."],
+  [18,"샘플 제작에 얼마나 걸리나요?","제품마다 다르지만, 보통 주 1회 샘플을 만들 수 있습니다.",
+   "How long does sample development take?","It varies; generally one trial per week is possible.",
+   "Numune geliştirme ne kadar sürer?","Ürüne göre değişir; genellikle haftada bir deneme mümkündür."],
+  [19,"샘플 비용이 있나요?","샘플 제작은 기본 3회까지 무료입니다. 운송비는 고객사에서 부담합니다.",
+   "Do you charge for samples?","Generally up to three rounds are free; shipping is paid by the customer.",
+   "Numune için ücret alıyor musunuz?","Genellikle üç numune turu ücretsizdir; kargo müşteriye aittir."],
+  [20,"생산 리드타임은 얼마인가요?","배합과 디자인 확정 후 주문 기준 약 60일입니다.",
+   "What is your production lead time?","About 60 days from order confirmation after formula and design approval.",
+   "Üretim teslim süreniz nedir?","Formül ve tasarım onayından sonra siparişten itibaren yaklaşık 60 gün."]
+ ]},
+ {id:"spec", title:"제품 규격·포장 및 소비기한", items:[
+  [21,"스틱 중량 범위는 얼마인가요?","3면 실링 10~60g, 후면 실링 10~22g입니다.",
+   "What stick weights can you produce?","10–60 g for three-side sealing and 10–22 g for back sealing, subject to review.",
+   "Hangi stick gramajlarını üretebilirsiniz?","Üç kenarı kapalı ambalajda 10–60 g, arka dikişli ambalajda 10–22 g; ürüne göre değerlendirilir."],
+  [22,"포장 형태는 무엇인가요?","3면 실링과 배면 실링입니다.",
+   "What packaging formats do you offer?","Three-side-sealed and back-sealed sticks.",
+   "Hangi ambalaj türlerini sunuyorsunuz?","Üç kenarı kapalı ve arka dikişli stick ambalajlar."],
+  [23,"한 박스에 몇 포 들어가나요?","제품마다 맞춰서 설계합니다.",
+   "How many sticks come in a box?","It varies by product. For custom orders, we can discuss your preferred pack size.",
+   "Bir kutuda kaç stick bulunur?","Ürüne göre değişir. Özel üretimde istediğiniz kutu adedini görüşebiliriz."],
+  [24,"자체 디자인 및 튀르키예어 포장이 가능한가요?","인쇄 사양과 현지 표시사항 확인 후 가능합니다.",
+   "Can we use our own design and Turkish labeling?","Yes, after reviewing printing and labeling requirements.",
+   "Kendi tasarımımızı ve Türkçe etiketi kullanabilir miyiz?","Evet, baskı ve etiket gerekliliklerini inceledikten sonra."],
+  [25,"소비기한은 얼마나 되나요?","수출용 제품은 최대 3년까지 가능합니다. 정확한 소비기한은 제품별로 확인합니다.",
+   "What is the shelf life?","Export products can have a shelf life of up to three years. We confirm the exact shelf life for each product.",
+   "Raf ömrü ne kadar?","İhracat ürünlerinin raf ömrü üç yıla kadar çıkabilir. Kesin süreyi her ürün için ayrı ayrı teyit ederiz."]
+ ]},
+ {id:"cert", title:"인증 및 품질관리", items:[
+  [26,"어떤 인증을 보유하고 있나요?","GMP, HACCP, ISO 22000, 할랄 등.",
+   "What certifications do you have?","GMP, HACCP, ISO 22000 and Halal; current validity will be verified.",
+   "Hangi sertifikalara sahipsiniz?","GMP, HACCP, ISO 22000 ve helal; güncel geçerlilik doğrulanacaktır."],
+  [27,"할랄 젤리의 KMF 인증은 튀르키예에서도 인정되나요?","KMF 할랄 인증을 보유하고 있으며, 상호인정 협약에 따라 인도네시아에 등록되어 있습니다. 튀르키예에서 협약을 통해 인정받을 수 있습니다.",
+   "Is the KMF halal certification for your jellies recognized in Türkiye?","We hold KMF halal certification and are registered in Indonesia under a mutual recognition agreement. It can be recognized in Türkiye through such an agreement.",
+   "Jel ürünlerinizin KMF helal sertifikası Türkiye’de tanınıyor mu?","KMF helal sertifikamız var ve karşılıklı tanıma anlaşması kapsamında Endonezya’da kayıtlıyız. Türkiye’de de bu tür bir anlaşma yoluyla tanınabilir."],
+  [28,"제품 불량 발생 시 어떻게 하나요?","제조번호와 불량 내용을 알려주시면 확인 후 조치 방안을 협의합니다.",
+   "How do you handle defective products?","If you provide the lot number and details of the defect, we’ll review the issue and discuss how to address it with you.",
+   "Kusurlu ürünlerle nasıl ilgileniyorsunuz?","Parti numarasını ve kusurun ayrıntılarını paylaşırsanız konuyu inceleyip nasıl bir çözüm uygulanabileceğini sizinle görüşürüz."]
+ ]},
+ {id:"export", title:"수출·현지 유통 및 계약", items:[
+  [29,"해외 수출 실적이 있나요? 튀르키예에 거래처가 있나요?","할랄 젤리는 인도네시아에 수출해 판매하고 있습니다. 현재 튀르키예에서 사업 파트너를 찾고 있습니다.",
+   "Where have you exported, and do you have a partner in Türkiye?","We export our halal jellies to Indonesia, where they are sold. We’re currently looking for business partners in Türkiye.",
+   "Hangi ülkelere ihracat yaptınız? Türkiye’de iş ortağınız var mı?","Helal jel ürünlerimizi Endonezya’ya ihraç ediyor ve orada satıyoruz. Şu anda Türkiye’de iş ortakları arıyoruz."],
+  [30,"수입 서류를 제공할 수 있나요?","원산지증명서, 위생증명서, 자유판매증명서 등 필요한 서류를 알려주시면 제공 가능 여부를 확인하겠습니다.",
+   "Can you provide import documents?","Please let us know which documents you need, such as a certificate of origin, health certificate or certificate of free sale. We’ll confirm which ones we can provide.",
+   "İthalat belgelerini sağlayabilir misiniz?","Menşe şahadetnamesi, sağlık sertifikası veya serbest satış sertifikası gibi ihtiyaç duyduğunuz belgeleri belirtirseniz hangilerini sağlayabileceğimizi teyit ederiz."],
+  [31,"독점권을 받을 수 있나요?","주문량에 따라 협의합니다.",
+   "Can we have exclusive rights in Türkiye?","We can discuss exclusivity based on volume and contract terms.",
+   "Türkiye'de münhasır satış hakkı alabilir miyiz?","Sipariş miktarı ve sözleşme koşullarına göre görüşebiliriz."],
+  [32,"전시 제품을 튀르키예에서 바로 구매할 수 있나요?","아직 현지에 제품이 등록되지 않아 일반 판매는 어렵습니다. 시장 테스트용 샘플 구매 조건은 ‘MOQ·주문 및 가격’ 항목을 참고해 주세요.",
+   "Can we buy the products on display in Türkiye now?","They aren’t registered locally yet and are not available for commercial sale. For market-test samples, see the MOQ, Ordering and Pricing section.",
+   "Sergilenen ürünleri şu anda Türkiye’de satın alabilir miyiz?","Ürünler henüz Türkiye’de kayıtlı olmadığı için ticari satışa sunulmuyor. Pazar testi numuneleri için minimum sipariş miktarı, sipariş ve fiyat bölümüne bakabilirsiniz."]
+ ]},
+ {id:"common", title:"전시 제품 공통 안내", items:[
+  [33,"전시 제품은 어떤 제품이며 일반 젤리와 무엇이 다른가요?","건강 관련 원료를 넣어 맛있고 간편하게 드실 수 있는 스틱형 젤리입니다.",
+   "What are the products on display, and how do they differ from regular jellies?","They’re tasty, easy-to-eat jelly sticks made with health-related ingredients.",
+   "Sergilenen ürünler nelerdir ve normal jellerden farkları nedir?","Bunlar sağlığı desteklemeye yönelik bileşenler içeren, lezzetli ve tüketimi kolay stick jel ürünleridir."],
+  [34,"어떤 종류의 제품이 있나요?","어린이용 젤리, 할랄 젤리, PIUM 제품 등이 있습니다.",
+   "What types of products do you offer?","We offer children’s jellies, halal jellies and PIUM products.",
+   "Hangi ürünleri sunuyorsunuz?","Çocuklara yönelik jel ürünleri, helal jel ürünleri ve PIUM ürünleri sunuyoruz."],
+  [35,"시식해도 되나요?","네, 시식해 보셔도 됩니다.",
+   "Can I try one?","Of course. Please help yourself.",
+   "Tadına bakabilir miyim?","Tabii ki, buyurun."],
+  [36,"주요 성분과 함량은 어떻게 되나요?","제품마다 다릅니다. 관심 제품의 주요 원료와 함량을 확인해 안내하겠습니다.",
+   "What are the main ingredients and their amounts?","They vary by product. We can confirm the key ingredients and their amounts for the product you’re interested in.",
+   "Ana bileşenler ve miktarları nelerdir?","Ürüne göre değişir. İlgilendiğiniz ürünün ana bileşenlerini ve miktarlarını kontrol edip size bildirebiliriz."],
+  [37,"어떤 맛인가요?","제품마다 맛이 다릅니다.",
+   "What does it taste like?","The flavor varies by product.",
+   "Tadı nasıl?","Tadı ürüne göre değişir."],
+  [38,"어떻게 먹는 제품인가요?","포장을 뜯어 바로 드시면 됩니다.",
+   "How do I take it?","Tear open the stick and enjoy it straight from the pack.",
+   "Nasıl tüketilir?","Stick ambalajını açıp ürünü doğrudan tüketebilirsiniz."],
+  [39,"설탕이나 젤라틴이 들어 있나요?","제품마다 다릅니다. 해당 제품의 원재료 목록을 확인해 안내하겠습니다.",
+   "Does it contain sugar or gelatin?","It depends on the product. We’ll check the ingredient list for you.",
+   "Şeker veya jelatin içeriyor mu?","Ürüne göre değişir. İlgili ürünün içindekiler listesini kontrol edip size bilgi vereceğiz."]
+ ]},
+];
+
+// 섹션 순서 재배치 후, 질문 번호를 위에서부터 1번으로 다시 매김
+{
+  const ORDER = ["pium","halal","company","dev","moq","price","sample","spec","cert","export","common"];
+  SECTIONS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+  let n = 1;
+  for (const s of SECTIONS) if (s.items) for (const it of s.items) it[0] = n++;
+}
+
+const PRICES = [
+ ["피움(PIUM)","아이글레","—","—","—","인체적용시험 완료 후 가격 책정"],
+ ["피움(PIUM)","이레네","—","—","—","인체적용시험 완료 후 가격 책정"],
+ ["할랄 젤리","흑마늘 젤리","15 g × 12개","—","5,100",""],
+ ["할랄 젤리","홍삼 젤리","15 g × 12개","—","4,500",""],
+ ["할랄 젤리","퀸즈초이스 젤리","15 g × 12개","—","4,600",""],
+ ["할랄 젤리","흑도라지 젤리","15 g × 12개","—","4,400",""],
+ ["할랄 젤리","굿샷 젤리","15 g × 12개","—","4,800",""],
+ ["키즈 젤리","홍삼 키즈 젤리","15 g × 10개","약 2.50","—",""],
+ ["키즈 젤리","초유 키즈 젤리","15 g × 10개","약 2.40","—",""],
+ ["키즈 젤리","칼슘 키즈 젤리","15 g × 10개","약 2.20","—",""],
+ ["뷰티 젤리","체리 콜라겐 젤리","20 g × 10개 × 3케이스","약 8.50","—",""],
+ ["뷰티 젤리","강황 글루타치온 젤리","20 g × 10개 × 3케이스","약 10","—",""]
+];
+
+const ASK = [
+ ["귀사의 주요 사업은 무엇인가요?","What is your main business?","Ana faaliyet alanınız nedir?"],
+ ["어떤 제품을 개발하고 싶으신가요?","What product would you like to develop?","Hangi ürünü geliştirmek istiyorsunuz?"],
+ ["현재 어떤 제품을 판매하시나요?","What products do you currently sell?","Şu anda hangi ürünleri satıyorsunuz?"],
+ ["희망 원료 및 함량은 무엇인가요?","What ingredients and dosages do you prefer?","Hangi içerikleri ve miktarları tercih ediyorsunuz?"],
+ ["희망 스틱 중량 및 포장 사양은?","What stick weight and packaging do you prefer?","Hangi stick gramajını ve ambalajı tercih ediyorsunuz?"],
+ ["주요 판매 채널은 무엇인가요?","What are your main sales channels?","Başlıca satış kanallarınız nelerdir?"],
+ ["초도 및 연간 예상 주문량은?","What are your initial and annual order volumes?","İlk ve yıllık tahmini sipariş miktarınız nedir?"],
+ ["목표 구매 단가는?","What unit price are you aiming for?","Hedef satın alma fiyatınız nedir?"],
+ ["출시 예정일은?","When do you plan to launch?","Ürünü ne zaman piyasaya sürmeyi planlıyorsunuz?"],
+ ["필요 인증 및 수입 서류는?","Which certifications and import documents do you require?","Hangi sertifika ve ithalat belgelerine ihtiyacınız var?"],
+ ["한국 제조업체와 거래 경험이 있나요?","Have you worked with Korean manufacturers before?","Daha önce Koreli üreticilerle çalıştınız mı?"]
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const main = document.getElementById("main"), chips = document.getElementById("chips");
+const LBL = {ko:"한국어", en:"English", tr:"Türkçe"};
+let lang = "all";
+
+function build(){
+  let html = "", nav = "";
+  for (const s of SECTIONS){
+    nav += `<a href="#${s.id}">${esc(s.title)}</a>`;
+    if (s.table){
+      html += `<section id="${s.id}" data-static><h2>${esc(s.title)}</h2>
+        <p class="small">※ 뷰티·키즈 젤리는 미 달러(USD) 기준 예상가, 할랄 젤리는 원화(KRW) 기준입니다. PIUM은 인체적용시험 완료 후 가격 책정 예정.</p>
+        <div class="tablewrap"><table><thead><tr><th>구분</th><th>제품명</th><th>포장 구성</th><th>참고가(US$)</th><th>참고가(KR₩)</th><th>비고</th></tr></thead><tbody>
+        ${PRICES.map(r=>`<tr class="${r[5].includes("확인")?"flag":""}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td>${r[5]?`<span class="pill">${r[5]}</span>`:""}</td></tr>`).join("")}
+        </tbody></table></div></section>`;
+      continue;
+    }
+    if (s.ask){
+      html += `<section id="${s.id}" data-static><h2>${esc(s.title)}</h2>
+        <p class="small">OEM 개발파일을 같이 보면서 진행</p>
+        <div class="ask"><ol>${ASK.map((a,i)=>`<li><span class="num">${i+1}</span><div class="l ko">${esc(a[0])}</div><div class="l en">${esc(a[1])}</div><div class="l tr">${esc(a[2])}</div></li>`).join("")}</ol></div></section>`;
+      continue;
+    }
+    html += `<section id="${s.id}"><h2>${esc(s.title)} <span class="count">${s.items.length}</span></h2>`;
+    for (const it of s.items){
+      const [n,kq,ka,eq,ea,tq,ta] = it;
+      html += `<details class="qa" data-n="${n}" data-text="${esc([kq,ka,eq,ea,tq,ta].join(" ").toLowerCase())}">
+        <summary><span class="num">${n}</span><span class="qtext"><span class="t-ko">${esc(kq)}</span><span class="sub t-en">${esc(eq)}</span><span class="sub t-tr">${esc(tq)}</span></span>
+        <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="body">
+          <div class="lang ko"><div class="tag">${LBL.ko}</div><div class="q">Q. ${esc(kq)}</div><div class="a">${esc(ka)}</div></div>
+          <div class="lang en"><div class="tag">${LBL.en}</div><div class="q">Q. ${esc(eq)}</div><div class="a">${esc(ea)}</div></div>
+          <div class="lang tr"><div class="tag">${LBL.tr}</div><div class="q">S. ${esc(tq)}</div><div class="a">${esc(ta)}</div></div>
+        </div></details>`;
+    }
+    html += `</section>`;
+  }
+  main.innerHTML = html; chips.innerHTML = nav;
+}
+
+function applyLang(){
+  document.body.className = lang==="all" ? "" : `single lang-${lang}`;
+  document.querySelectorAll(".qa").forEach(d=>{
+    for (const l of ["ko","en","tr"]){
+      const show = lang==="all" || lang===l;
+      d.querySelectorAll(`.lang.${l}`).forEach(e=>e.style.display = show?"":"none");
+    }
+    // summary: show chosen language as main title
+    const t = {ko:d.querySelector(".t-ko"),en:d.querySelector(".t-en"),tr:d.querySelector(".t-tr")};
+    if (lang==="all"){ t.ko.style.display=""; t.en.style.display=""; t.tr.style.display="none"; t.ko.className="t-ko"; t.en.className="sub t-en"; t.tr.className="sub t-tr"; }
+    else for (const l of ["ko","en","tr"]){ t[l].style.display = l===lang?"":"none"; t[l].className = "t-"+l; }
+  });
+}
+
+function highlight(el, term){
+  // remove old marks
+  el.querySelectorAll("mark").forEach(m=>m.replaceWith(m.textContent));
+  el.normalize();
+  if(!term) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  const re = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  for(const n of nodes){
+    if(!re.test(n.nodeValue)) continue; re.lastIndex=0;
+    const span=document.createElement("span");
+    span.innerHTML = esc(n.nodeValue).replace(new RegExp(esc(term).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), m=>`<mark>${m}</mark>`);
+    n.replaceWith(...span.childNodes);
+  }
+}
+
+function search(){
+  const term = document.getElementById("q").value.trim().toLowerCase();
+  let any = false;
+  document.querySelectorAll("section").forEach(sec=>{
+    if (sec.hasAttribute("data-static")){
+      const hit = !term || sec.textContent.toLowerCase().includes(term);
+      sec.style.display = hit ? "" : "none"; any = any||hit; return;
+    }
+    let vis = 0;
+    sec.querySelectorAll(".qa").forEach(d=>{
+      const hit = !term || d.dataset.text.includes(term) || d.dataset.n===term;
+      d.style.display = hit?"":"none"; if(hit) vis++;
+      highlight(d, term);
+      if (term && hit) d.open = true;
+    });
+    sec.style.display = vis ? "" : "none"; any = any||vis>0;
+  });
+  document.getElementById("empty").style.display = any?"none":"block";
+}
+
+build(); applyLang();
+document.getElementById("q").addEventListener("input", search);
+document.getElementById("langs").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  lang = b.dataset.l;
+  document.querySelectorAll("#langs button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  applyLang();
+});
+const tg = document.getElementById("toggleAll");
+tg.addEventListener("click", ()=>{
+  const open = tg.textContent.includes("펼치기");
+  document.querySelectorAll(".qa").forEach(d=>{ if(d.style.display!=="none") d.open = open; });
+  tg.textContent = open ? "모두 접기" : "모두 펼치기";
+});
+</script>
+</body>
+</html>
