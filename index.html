@@ -8,6 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Arabic:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--link:#0066cc;
@@ -49,7 +50,11 @@
   .qtext .sub{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
   .chev{flex:none;transition:transform .2s;color:var(--muted);margin-top:3px}
   .qa[open] .chev{transform:rotate(180deg)}
-  .body{padding:0 18px 20px 56px;display:grid;gap:14px}
+  .body{padding:0 18px 20px;padding-inline-start:56px;display:grid;gap:14px}
+  html:lang(zh) body,.lang.zh,.t-zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",var(--sans)}
+  html:lang(ar) body,.lang.ar,.t-ar{font-family:"Noto Sans Arabic","Geeza Pro",Tahoma,var(--sans)}
+  .row.ctl{flex-wrap:wrap;row-gap:6px}
+  .seg button{padding:0 10px}
   .lang{border-top:1px solid var(--line);padding-top:12px}
   .lang:first-child{border-top:0;padding-top:0}
   .lang .tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
@@ -141,6 +146,8 @@
         <button data-l="ko" aria-pressed="false">한국어</button>
         <button data-l="en" aria-pressed="false">EN</button>
         <button data-l="tr" aria-pressed="false">TR</button>
+        <button data-l="zh" aria-pressed="false" lang="zh">中文</button>
+        <button data-l="ar" aria-pressed="false" lang="ar">عربي</button>
       </div>
       <button class="btn" id="toggleAll">모두 펼치기</button>
     </div>
@@ -313,6 +320,9 @@ const SECTIONS = [
  ]},
 ];
 
+const XL = {"43": ["这些是什么产品？", "Eirene 专为更年期女性健康而开发，Aíglē 专为肌肤健康而开发。", "ما هذه المنتجات؟", "طُوّر Eirene مع مراعاة صحة المرأة في مرحلة انقطاع الطمث، وطُوّر Aíglē مع مراعاة صحة البشرة."], "44": ["这些产品与其他产品有何不同？", "Eirene 含红参浓缩液 265 mg，Aíglē 含胶原蛋白 3,000 mg。这是我们的制造技术在各产品中所能实现的最高含量。", "ما الذي يميز هذه المنتجات؟", "يحتوي Eirene على 265 ملغ من مركّز الجينسنغ الأحمر، ويحتوي Aíglē على 3,000 ملغ من الكولاجين. وهي أعلى كميات يمكننا تحقيقها بتقنيتنا في التصنيع لكل منتج."], "45": ["PIUM 的人体试验进展如何？", "试验正在进行中，预计于 2026 年底完成。具体上市时间将在试验结束后确认。", "ما مرحلة الدراسات البشرية الخاصة بـ PIUM؟", "الدراسات جارية ومن المتوقع أن تنتهي بنهاية عام 2026. سنؤكد موعد الإطلاق بعد اكتمال الدراسات."], "40": ["有哪些清真认证果冻？", "有红参、黑蒜和 Queen's Choice 果冻。", "ما أنواع الهلام الحاصلة على شهادة الحلال لديكم؟", "لدينا هلام الجينسنغ الأحمر والثوم الأسود و Queen's Choice."], "41": ["Queen's Choice 是什么产品？", "这是一款以女性健康为概念开发的果冻产品。", "ما هو Queen's Choice؟", "منتج هلام طُوّر مع مراعاة صحة المرأة."], "42": ["红参或黑蒜的味道会不会很重？", "我们将其开发为美味且便于食用的果冻形式。欢迎您亲自品尝。", "هل طعم الجينسنغ أو الثوم قوي؟", "طُوّرت لتكون لذيذة وسهلة التناول. تفضلوا بتذوقها."], "1": ["贵公司是一家什么样的公司？", "我们是一家韩国 OEM/ODM 制造企业，生产条状果冻、液体条和保健功能食品等产品。", "ما طبيعة شركتكم؟", "نحن شركة كورية لتصنيع OEM/ODM، ننتج الهلام بعبوات الأصابع والعبوات السائلة والأغذية الصحية الوظيفية."], "2": ["贵公司的制造经验和优势是什么？", "我们创立于 1998 年，拥有 27 年制造经验，并具备定制开发和品质管理能力。", "ما خبرتكم في التصنيع وما نقاط قوتكم؟", "تأسست شركتنا عام 1998 ولديها 27 عامًا من الخبرة في التصنيع، مع خبرة في التطوير حسب الطلب ومراقبة الجودة."], "3": ["工厂在哪里？", "我们在韩国运营自有生产工厂。", "أين يقع مصنعكم؟", "نُشغّل مصنعنا الخاص في كوريا الجنوبية."], "4": ["日产能是多少？", "约 30 万条，具体视产品和排期而定。", "ما طاقتكم الإنتاجية اليومية؟", "نحو 300,000 عبوة، حسب المنتج والجدول الزمني."], "5": ["可以按我们想要的原料和概念开发吗？", "可以。我们会评估原料的适用性和配方的可行性。", "هل يمكنكم تطوير تركيبة خاصة بنا؟", "نعم. سنتحقق من ملاءمة المكونات ومن إمكانية تنفيذ التركيبة."], "6": ["可以开发哪些功能性产品？", "我们可以评估美容、能量、膳食纤维等多种概念。", "ما المنتجات الوظيفية التي يمكنكم تطويرها؟", "يمكننا دراسة مفاهيم الجمال والطاقة والألياف وغيرها."], "7": ["可以使用我们指定的原料吗？", "我们会审核原料规格和生产适用性后告知是否可用。如果您能直接供应原料，我们也可以一并考虑。", "هل يمكنكم استخدام المكونات التي نحددها؟", "سنراجع مواصفات المكونات ومدى ملاءمتها للإنتاج. وإذا كان بإمكانكم توريد المكونات، يمكننا دراسة هذا الخيار أيضًا."], "8": ["可以开发与我们参考产品类似的产品吗？", "请提供参考产品，我们会评估能否以自有配方开发类似产品。", "هل يمكنكم تطوير منتج مشابه لمنتجنا المرجعي؟", "إذا شاركتمونا المنتج المرجعي، سنقيّم إمكانية تطوير منتج مشابه بتركيبتنا الخاصة."], "9": ["贵公司有自己的研发团队吗？", "有，我们具备自主研发和品质管理能力。", "هل لديكم فريق بحث وتطوير داخلي؟", "نعم، لدينا قدرات داخلية في البحث والتطوير ومراقبة الجودة."], "10": ["开始开发需要提供什么？", "请告知产品概念、期望的原料及含量、条重、包装规格和预计订购量。", "ما الذي تحتاجونه لبدء التطوير؟", "يُرجى مشاركة مفهوم المنتج، والمكونات المفضلة وكمياتها، ووزن العبوة، ومواصفات التغليف، والكمية المتوقعة للطلب."], "11": ["最低起订量是多少？", "每种配方：三边封 6 万条，背封 6 万条。", "ما الحد الأدنى للطلب؟", "الحد الأدنى لكل تركيبة 60,000 عبوة للعبوات ذات الختم الثلاثي و60,000 عبوة للعبوات ذات الختم الخلفي."], "12": ["首单或市场测试时，可以低于起订量购买吗？", "现有产品我们会确认库存，告知能否少量购买样品。低于起订量（如 1 万条）的单独生产，我们会在评估生产条件和成本后告知是否可行。", "هل يمكن الشراء بأقل من الحد الأدنى لطلب أولي أو لاختبار السوق؟", "سنتحقق من المخزون لشراء عينات بكميات صغيرة. أما الإنتاج المنفصل بأقل من الحد الأدنى، مثل 10,000 عبوة، فسنؤكد إمكانيته بعد دراسة ظروف الإنتاج والتكاليف."], "13": ["如何了解产品价格？", "出口单价因产品而异，PIUM 价格确定后另行通知。定制产品在配方和规格确定后按条报价。如有目标价格，我们可以评估调整原料和规格的方案。", "كيف نحصل على الأسعار؟", "تختلف أسعار التصدير حسب المنتج، وسنشارك أسعار PIUM بعد اعتمادها. للمنتجات المخصصة نقدّم عرض سعر لكل عبوة بعد تحديد التركيبة والمواصفات. وإذا كان لديكم سعر مستهدف، يمكننا دراسة خيارات المكونات والمواصفات."], "14": ["付款条件是什么？", "签订合同时协商确定。", "ما شروط الدفع لديكم؟", "نتفق على شروط الدفع عند إعداد العقد."], "15": ["可以一次订购多种产品吗？", "只要每个单品满足最低起订量即可。具体条件可以协商。", "هل يمكن الجمع بين منتجات مختلفة في طلب واحد؟", "نعم، بشرط استيفاء الحد الأدنى للطلب لكل منتج. ويمكننا مناقشة التفاصيل."], "16": ["可以获取现有样品吗？", "确认库存后可以提供。", "هل يمكننا الحصول على عينات من المنتجات الحالية؟", "نعم، حسب توفر المخزون."], "17": ["可以制作定制样品吗？", "配方确定后即可制作。", "هل يمكنكم إعداد عينات مخصصة؟", "نُعدّ العينات المخصصة بعد اعتماد التركيبة."], "18": ["样品制作需要多长时间？", "因产品而异，通常每周可制作一次样品。", "كم يستغرق تطوير العينات؟", "يختلف حسب المنتج؛ وعادةً يمكن إعداد تجربة واحدة أسبوعيًا."], "19": ["样品收费吗？", "样品制作一般前 3 次免费，运费由客户承担。", "هل العينات مجانية؟", "عادةً تكون الجولات الثلاث الأولى مجانية، وتكاليف الشحن على العميل."], "20": ["生产交货期是多久？", "配方和设计确认后下单，约 60 天。", "ما مدة التسليم للإنتاج؟", "نحو 60 يومًا من تأكيد الطلب بعد اعتماد التركيبة والتصميم."], "21": ["条重范围是多少？", "三边封 10–60 g，背封 10–22 g。", "ما أوزان العبوات التي يمكنكم إنتاجها؟", "من 10 إلى 60 غ للختم الثلاثي، ومن 10 إلى 22 غ للختم الخلفي، حسب الدراسة."], "22": ["有哪些包装形式？", "三边封和背封。", "ما أشكال التغليف المتاحة؟", "عبوات بختم ثلاثي الجوانب وعبوات بختم خلفي."], "23": ["一盒装多少条？", "根据每款产品单独设计。定制订单可以商定您需要的装量。", "كم عبوة في العلبة الواحدة؟", "يختلف حسب المنتج. وفي الطلبات المخصصة يمكننا مناقشة العدد الذي تفضلونه."], "24": ["可以使用我们自己的设计和土耳其语包装吗？", "确认印刷规格和当地标签要求后即可。", "هل يمكننا استخدام تصميمنا الخاص وملصقات باللغة التركية؟", "نعم، بعد مراجعة متطلبات الطباعة والملصقات."], "25": ["保质期多长？", "出口产品最长可达 3 年。具体保质期按产品确认。", "ما مدة الصلاحية؟", "يمكن أن تصل صلاحية منتجات التصدير إلى ثلاث سنوات، ونؤكد المدة الدقيقة لكل منتج."], "26": ["拥有哪些认证？", "GMP、HACCP、ISO 22000、清真等。", "ما الشهادات التي تحملونها؟", "GMP وHACCP وISO 22000 والحلال؛ وسيتم التحقق من سريانها الحالي."], "27": ["清真果冻的 KMF 认证在土耳其是否被认可？", "我们持有 KMF 清真认证，并根据互认协议在印度尼西亚注册。在土耳其也可以通过此类协议获得认可。", "هل شهادة الحلال KMF لمنتجاتكم معترف بها في تركيا؟", "نحمل شهادة الحلال KMF ومسجلون في إندونيسيا بموجب اتفاقية اعتراف متبادل. ويمكن الاعتراف بها في تركيا من خلال اتفاقية مماثلة."], "28": ["产品出现质量问题时如何处理？", "请提供生产批号和问题详情，我们确认后会与您协商处理方案。", "كيف تتعاملون مع المنتجات المعيبة؟", "إذا زودتمونا برقم التشغيلة وتفاصيل العيب، سنراجع المشكلة ونناقش معكم طريقة معالجتها."], "29": ["有海外出口业绩吗？在土耳其有合作伙伴吗？", "我们的清真果冻已出口到印度尼西亚并在当地销售。目前我们正在土耳其寻找业务合作伙伴。", "إلى أين صدّرتم، وهل لديكم شريك في تركيا؟", "نصدّر الهلام الحلال إلى إندونيسيا حيث يُباع. ونبحث حاليًا عن شركاء أعمال في تركيا."], "30": ["可以提供进口文件吗？", "请告知您需要的文件，如原产地证明、卫生证书、自由销售证明等，我们会确认能否提供。", "هل يمكنكم تقديم وثائق الاستيراد؟", "يُرجى إخبارنا بالوثائق المطلوبة، مثل شهادة المنشأ أو الشهادة الصحية أو شهادة البيع الحر، وسنؤكد ما يمكننا تقديمه."], "31": ["可以获得独家代理权吗？", "根据订购量和合同条件协商。", "هل يمكننا الحصول على حقوق حصرية في تركيا؟", "يمكننا مناقشة الحصرية بناءً على الكميات وشروط العقد."], "32": ["展出的产品现在可以在土耳其直接购买吗？", "产品尚未在当地注册，暂不能正式销售。市场测试用样品的购买条件，请参阅“起订量、订购与价格”部分。", "هل يمكننا شراء المنتجات المعروضة في تركيا الآن؟", "لم تُسجَّل المنتجات محليًا بعد ولا تتوفر للبيع التجاري. لعينات اختبار السوق، يُرجى الاطلاع على قسم الحد الأدنى للطلب والطلبات والأسعار."], "33": ["展出的是什么产品？与普通果冻有何不同？", "这是添加了健康相关原料、美味又方便食用的条状果冻。", "ما المنتجات المعروضة، وبماذا تختلف عن الهلام العادي؟", "هلام لذيذ وسهل التناول بعبوات الأصابع، مصنوع بمكونات ذات صلة بالصحة."], "34": ["有哪些种类的产品？", "有儿童果冻、清真果冻和 PIUM 产品等。", "ما أنواع المنتجات التي تقدمونها؟", "نقدم هلام الأطفال والهلام الحلال ومنتجات PIUM."], "35": ["可以试吃吗？", "当然，欢迎品尝。", "هل يمكنني التذوق؟", "بالتأكيد، تفضلوا."], "36": ["主要成分和含量是什么？", "因产品而异。我们会确认您感兴趣产品的主要原料和含量后告知。", "ما المكونات الرئيسية وكمياتها؟", "تختلف حسب المنتج. يمكننا تأكيد المكونات الرئيسية وكمياتها للمنتج الذي يهمكم."], "37": ["是什么味道？", "每款产品口味不同。", "ما طعمه؟", "يختلف الطعم حسب المنتج."], "38": ["怎么食用？", "撕开包装即可直接食用。", "كيف يُتناول؟", "افتح العبوة وتناولها مباشرة."], "39": ["含有糖或明胶吗？", "因产品而异。我们会确认该产品的配料表后告知。", "هل يحتوي على سكر أو جيلاتين؟", "يعتمد ذلك على المنتج. سنتحقق من قائمة المكونات من أجلكم."]};
+for (const s of SECTIONS) if (s.items) for (const it of s.items) it.push(...(XL[it[0]]||["","","",""]));
+
 // 섹션 순서 재배치 후, 질문 번호를 위에서부터 1번으로 다시 매김
 {
   const ORDER = ["pium","halal","company","dev","moq","price","sample","spec","cert","export","common"];
@@ -352,52 +362,59 @@ const ASK = [
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const main = document.getElementById("main"), chips = document.getElementById("chips");
-const LBL = {ko:"한국어", en:"English", tr:"Türkçe"};
+const LBL = {ko:"한국어", en:"English", tr:"Türkçe", zh:"中文", ar:"العربية"};
 let lang = "all";
 let allOpen = false;
 
 const TITLES = {
- pium:{en:"PIUM (Eirene, Aíglē)",tr:"PIUM (Eirene, Aíglē)"},
- halal:{en:"Halal Jelly (Red Ginseng, Black Garlic, Queen's Choice)",tr:"Helal Jöle (Kırmızı Ginseng, Siyah Sarımsak, Queen's Choice)"},
- company:{en:"Company & Production Capacity",tr:"Şirket ve Üretim Kapasitesi"},
- dev:{en:"Product Development & R&D",tr:"Ürün Geliştirme ve Ar-Ge"},
- moq:{en:"MOQ, Ordering & Pricing",tr:"MOQ, Sipariş ve Fiyatlandırma"},
- price:{en:"Reference Prices by Product",tr:"Ürünlere Göre Referans Fiyatlar"},
- sample:{en:"Samples & Production Schedule",tr:"Numune ve Üretim Takvimi"},
- spec:{en:"Specifications, Packaging & Shelf Life",tr:"Ürün Özellikleri, Ambalaj ve Raf Ömrü"},
- cert:{en:"Certifications & Quality Control",tr:"Sertifikalar ve Kalite Kontrol"},
- export:{en:"Export, Local Distribution & Contracts",tr:"İhracat, Yerel Dağıtım ve Sözleşmeler"},
- common:{en:"Products on Display: General Info",tr:"Sergilenen Ürünler: Genel Bilgiler"}
+ pium:{en:"PIUM (Eirene, Aíglē)",tr:"PIUM (Eirene, Aíglē)",zh:"PIUM (Eirene、Aíglē)",ar:"PIUM (Eirene، Aíglē)"},
+ halal:{en:"Halal Jelly (Red Ginseng, Black Garlic, Queen's Choice)",tr:"Helal Jöle (Kırmızı Ginseng, Siyah Sarımsak, Queen's Choice)",zh:"清真果冻（红参、黑蒜、Queen's Choice）",ar:"الهلام الحلال (الجينسنغ الأحمر، الثوم الأسود، Queen's Choice)"},
+ company:{en:"Company & Production Capacity",tr:"Şirket ve Üretim Kapasitesi",zh:"公司介绍与生产能力",ar:"الشركة والطاقة الإنتاجية"},
+ dev:{en:"Product Development & R&D",tr:"Ürün Geliştirme ve Ar-Ge",zh:"产品开发与研发能力",ar:"تطوير المنتجات والبحث والتطوير"},
+ moq:{en:"MOQ, Ordering & Pricing",tr:"MOQ, Sipariş ve Fiyatlandırma",zh:"起订量、订购与价格",ar:"الحد الأدنى للطلب والطلبات والأسعار"},
+ price:{en:"Reference Prices by Product",tr:"Ürünlere Göre Referans Fiyatlar",zh:"展品参考价格",ar:"الأسعار المرجعية للمنتجات"},
+ sample:{en:"Samples & Production Schedule",tr:"Numune ve Üretim Takvimi",zh:"样品与生产周期",ar:"العينات وجدول الإنتاج"},
+ spec:{en:"Specifications, Packaging & Shelf Life",tr:"Ürün Özellikleri, Ambalaj ve Raf Ömrü",zh:"产品规格、包装与保质期",ar:"المواصفات والتغليف ومدة الصلاحية"},
+ cert:{en:"Certifications & Quality Control",tr:"Sertifikalar ve Kalite Kontrol",zh:"认证与品质管理",ar:"الشهادات ومراقبة الجودة"},
+ export:{en:"Export, Local Distribution & Contracts",tr:"İhracat, Yerel Dağıtım ve Sözleşmeler",zh:"出口、当地分销与合同",ar:"التصدير والتوزيع المحلي والعقود"},
+ common:{en:"Products on Display: General Info",tr:"Sergilenen Ürünler: Genel Bilgiler",zh:"展品通用说明",ar:"المنتجات المعروضة: معلومات عامة"}
 };
 const UI = {
  ko:{title:"튀르키예 전시회 Q&A",meta:"튀르키예 전시회",ph:"검색 (한국어 · English · Türkçe)",all:"전체",open:"모두 펼치기",close:"모두 접기",empty:"검색 결과가 없습니다.",foot:"Nfood Co., Ltd. · 튀르키예 전시회 Q&A",
    note:"※ 모든 가격은 원화(KRW)로 표시합니다. 뷰티·키즈 젤리는 달러 예상가를 2026년 12월 15일 환율(1 USD = 1,339.5원)로 환산한 참고가입니다. PIUM은 인체적용시험 완료 후 가격 책정 예정.",approx:"약 "},
  en:{title:"Trade Fair Q&A | NFOOD",meta:"Trade Fair in Türkiye",ph:"Search (Korean · English · Turkish)",all:"All",open:"Expand all",close:"Collapse all",empty:"No results found.",foot:"Nfood Co., Ltd. · Trade Fair Q&A",
    note:"※ All prices are approximate and shown in US dollars. Halal jelly prices are converted from Korean won at 1 USD = 1,339.5 KRW (15 Dec 2026). PIUM pricing will be set after the human studies are complete.",approx:"approx. "},
+ zh:{title:"展会问答 | NFOOD",meta:"土耳其展会",ph:"搜索问题",all:"全部",open:"全部展开",close:"全部收起",empty:"没有找到相关结果。",foot:"Nfood Co., Ltd. · 展会问答",
+   note:"※ 所有价格均为参考价，以人民币显示，按 2026 年 12 月 15 日汇率换算：1 美元 = 6.68 元人民币，1 美元 = 1,339.5 韩元。实际价格以订单确认为准。PIUM 价格将在人体试验完成后确定。",approx:"约 "},
+ ar:{title:"أسئلة وأجوبة المعرض | NFOOD",meta:"معرض تركيا",ph:"ابحث في الأسئلة",all:"الكل",open:"توسيع الكل",close:"طي الكل",empty:"لا توجد نتائج.",foot:"Nfood Co., Ltd. · أسئلة وأجوبة المعرض",
+   note:"※ جميع الأسعار تقريبية وبالريال السعودي، محوّلة بأسعار صرف 15 ديسمبر 2026: 1 دولار = 3.75 ريال سعودي، 1 دولار = 1,339.5 وون كوري. يُحدَّد السعر النهائي عند الطلب. سيُحدَّد سعر PIUM بعد اكتمال الدراسات البشرية.",approx:"حوالي "},
  tr:{title:"Fuar Soru-Cevap | NFOOD",meta:"Türkiye Fuarı",ph:"Ara (Korece · İngilizce · Türkçe)",all:"Tümü",open:"Tümünü aç",close:"Tümünü kapat",empty:"Sonuç bulunamadı.",foot:"Nfood Co., Ltd. · Fuar Soru-Cevap",
    note:"※ Tüm fiyatlar yaklaşıktır ve Türk lirası olarak gösterilmiştir. 15 Aralık 2026 kuru ile hesaplanmıştır: 1 USD = 51,26 TRY, 1 USD = 1.339,5 KRW. Kesin fiyat sipariş sırasında belirlenir. PIUM fiyatı, insan çalışmaları tamamlandıktan sonra belirlenecektir.",approx:"yakl. "}
 };
 const PW = {
- "피움(PIUM)":["PIUM","PIUM"],"할랄 젤리":["Halal Jelly","Helal Jöle"],"키즈 젤리":["Kids Jelly","Çocuk Jölesi"],"뷰티 젤리":["Beauty Jelly","Güzellik Jölesi"],
- "아이글레":["Aíglē","Aíglē"],"이레네":["Eirene","Eirene"],
- "흑마늘 젤리":["Black Garlic Jelly","Siyah Sarımsak Jölesi"],"홍삼 젤리":["Red Ginseng Jelly","Kırmızı Ginseng Jölesi"],"퀸즈초이스 젤리":["Queen's Choice Jelly","Queen's Choice Jölesi"],
- "흑도라지 젤리":["Black Balloon Flower Jelly","Siyah Balon Çiçeği Jölesi"],"굿샷 젤리":["Good Shot Jelly","Good Shot Jölesi"],
- "홍삼 키즈 젤리":["Red Ginseng Kids Jelly","Kırmızı Ginsengli Çocuk Jölesi"],"초유 키즈 젤리":["Colostrum Kids Jelly","Kolostrumlu Çocuk Jölesi"],"칼슘 키즈 젤리":["Calcium Kids Jelly","Kalsiyumlu Çocuk Jölesi"],
- "체리 콜라겐 젤리":["Cherry Collagen Jelly","Kirazlı Kolajen Jölesi"],"강황 글루타치온 젤리":["Turmeric Glutathione Jelly","Zerdeçallı Glutatyon Jölesi"],
- "인체적용시험 완료 후 가격 책정":["Price to be set after human studies","Fiyat, insan çalışmalarından sonra belirlenecek"]
+ "피움(PIUM)":["PIUM","PIUM","PIUM","PIUM"],"할랄 젤리":["Halal Jelly","Helal Jöle","清真果冻","هلام حلال"],"키즈 젤리":["Kids Jelly","Çocuk Jölesi","儿童果冻","هلام الأطفال"],"뷰티 젤리":["Beauty Jelly","Güzellik Jölesi","美容果冻","هلام الجمال"],
+ "아이글레":["Aíglē","Aíglē","Aíglē","Aíglē"],"이레네":["Eirene","Eirene","Eirene","Eirene"],
+ "흑마늘 젤리":["Black Garlic Jelly","Siyah Sarımsak Jölesi","黑蒜果冻","هلام الثوم الأسود"],"홍삼 젤리":["Red Ginseng Jelly","Kırmızı Ginseng Jölesi","红参果冻","هلام الجينسنغ الأحمر"],"퀸즈초이스 젤리":["Queen's Choice Jelly","Queen's Choice Jölesi","Queen's Choice 果冻","هلام Queen's Choice"],
+ "흑도라지 젤리":["Black Balloon Flower Jelly","Siyah Balon Çiçeği Jölesi","黑桔梗果冻","هلام زهرة البالون السوداء"],"굿샷 젤리":["Good Shot Jelly","Good Shot Jölesi","Good Shot 果冻","هلام Good Shot"],
+ "홍삼 키즈 젤리":["Red Ginseng Kids Jelly","Kırmızı Ginsengli Çocuk Jölesi","红参儿童果冻","هلام الأطفال بالجينسنغ الأحمر"],"초유 키즈 젤리":["Colostrum Kids Jelly","Kolostrumlu Çocuk Jölesi","初乳儿童果冻","هلام الأطفال باللبأ"],"칼슘 키즈 젤리":["Calcium Kids Jelly","Kalsiyumlu Çocuk Jölesi","钙儿童果冻","هلام الأطفال بالكالسيوم"],
+ "체리 콜라겐 젤리":["Cherry Collagen Jelly","Kirazlı Kolajen Jölesi","樱桃胶原蛋白果冻","هلام الكولاجين بالكرز"],"강황 글루타치온 젤리":["Turmeric Glutathione Jelly","Zerdeçallı Glutatyon Jölesi","姜黄谷胱甘肽果冻","هلام الكركم والجلوتاثيون"],
+ "인체적용시험 완료 후 가격 책정":["Price to be set after human studies","Fiyat, insan çalışmalarından sonra belirlenecek","人体试验完成后定价","يُحدَّد السعر بعد الدراسات البشرية"]
 };
-const L = () => (lang==="en"||lang==="tr") ? lang : "ko";
+const L = () => ["en","tr","zh","ar"].includes(lang) ? lang : "ko";
 const T = s => (L()!=="ko" && TITLES[s.id]) ? TITLES[s.id][L()] : s.title;
-const W = k => { const v = PW[k]; return (v && L()!=="ko") ? v[L()==="en"?0:1] : k; };
-const PK = k => L()==="ko" ? k : k.replace(/(\d+)개/g, L()==="en"?"$1 sticks":"$1 stick").replace(/(\d+)케이스/g, L()==="en"?"$1 cases":"$1 kutu");
+const W = k => { const v = PW[k]; return (v && L()!=="ko") ? v[{en:0,tr:1,zh:2,ar:3}[L()]] : k; };
+const PK = k => { if (L()==="ko") return k; const U={en:["sticks","cases"],tr:["stick","kutu"],zh:["条","盒"],ar:["عبوة","علب"]}[L()]; return k.replace(/(\d+)개/g,"$1 "+U[0]).replace(/(\d+)케이스/g,"$1 "+U[1]).replace(/ g/g, L()==="ar"?" غ":" g"); };
 const PR = v => v.replace(/^약 /, UI[L()].approx);
 // 환율 (2026-12-15 기준): 1 USD = 1,339.5 KRW, 1 USD = 51.2575 TRY
-const RATE = {krw:1339.5, try:51.2575};
+const RATE = {krw:1339.5, try:51.2575, cny:6.682, sar:3.75};
 function PRICE(r){
   if (L()==="ko"){ if (r[4]!=="—") return "₩ "+r[4]; if (r[3]==="—") return "—"; const k=Math.round(parseFloat(r[3].replace(/[^\d.]/g,""))*RATE.krw/10)*10; return "약 ₩ "+k.toLocaleString("ko-KR"); }
   const usd = r[3]!=="—" ? parseFloat(r[3].replace(/[^\d.]/g,"")) : (r[4]!=="—" ? parseFloat(r[4].replace(/,/g,""))/RATE.krw : null);
   if (usd===null || isNaN(usd)) return "—";
-  return L()==="en" ? UI.en.approx+"US$ "+usd.toFixed(2) : UI.tr.approx+"₺"+Math.round(usd*RATE.try).toLocaleString("tr-TR");
+  if (L()==="tr") return UI.tr.approx+"₺"+Math.round(usd*RATE.try).toLocaleString("tr-TR");
+  if (L()==="zh") return UI.zh.approx+"¥"+(usd*RATE.cny).toFixed(2);
+  if (L()==="ar") return '<bdi>'+UI.ar.approx+(usd*RATE.sar).toFixed(2)+' ر.س</bdi>';
+  return UI.en.approx+"US$ "+usd.toFixed(2);
 }
 function applyUI(){
   const u = UI[L()];
@@ -429,14 +446,16 @@ function build(){
     }
     html += `<section id="${s.id}"><h2>${esc(T(s))} <span class="count">${s.items.length}</span></h2>`;
     for (const it of s.items){
-      const [n,kq,ka,eq,ea,tq,ta] = it;
-      html += `<details class="qa" data-n="${n}" data-text="${esc([kq,ka,eq,ea,tq,ta].join(" ").toLowerCase())}">
-        <summary><span class="num">${n}</span><span class="qtext"><span class="t-ko">${esc(kq)}</span><span class="sub t-en">${esc(eq)}</span><span class="sub t-tr">${esc(tq)}</span></span>
+      const [n,kq,ka,eq,ea,tq,ta,zq,za,aq,aa] = it;
+      html += `<details class="qa" data-n="${n}" data-text="${esc([kq,ka,eq,ea,tq,ta,zq,za,aq,aa].join(" ").toLowerCase())}">
+        <summary><span class="num">${n}</span><span class="qtext"><span class="t-ko">${esc(kq)}</span><span class="sub t-en">${esc(eq)}</span><span class="sub t-tr">${esc(tq)}</span><span class="sub t-zh">${esc(zq)}</span><span class="sub t-ar" dir="rtl">${esc(aq)}</span></span>
         <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary>
         <div class="body">
           <div class="lang ko"><div class="tag">${LBL.ko}</div><div class="q">Q. ${esc(kq)}</div><div class="a">${esc(ka)}</div></div>
           <div class="lang en"><div class="tag">${LBL.en}</div><div class="q">Q. ${esc(eq)}</div><div class="a">${esc(ea)}</div></div>
           <div class="lang tr"><div class="tag">${LBL.tr}</div><div class="q">S. ${esc(tq)}</div><div class="a">${esc(ta)}</div></div>
+          <div class="lang zh"><div class="tag">${LBL.zh}</div><div class="q">问：${esc(zq)}</div><div class="a">${esc(za)}</div></div>
+          <div class="lang ar" dir="rtl"><div class="tag">${LBL.ar}</div><div class="q">س: ${esc(aq)}</div><div class="a">${esc(aa)}</div></div>
         </div></details>`;
     }
     html += `</section>`;
@@ -446,15 +465,16 @@ function build(){
 
 function applyLang(){
   document.body.className = lang==="all" ? "" : `single lang-${lang}`;
+  main.dir = chips.dir = (lang==="ar") ? "rtl" : "ltr";
   document.querySelectorAll(".qa").forEach(d=>{
-    for (const l of ["ko","en","tr"]){
+    for (const l of ["ko","en","tr","zh","ar"]){
       const show = lang==="all" || lang===l;
       d.querySelectorAll(`.lang.${l}`).forEach(e=>e.style.display = show?"":"none");
     }
     // summary: show chosen language as main title
-    const t = {ko:d.querySelector(".t-ko"),en:d.querySelector(".t-en"),tr:d.querySelector(".t-tr")};
-    if (lang==="all"){ t.ko.style.display=""; t.en.style.display=""; t.tr.style.display="none"; t.ko.className="t-ko"; t.en.className="sub t-en"; t.tr.className="sub t-tr"; }
-    else for (const l of ["ko","en","tr"]){ t[l].style.display = l===lang?"":"none"; t[l].className = "t-"+l; }
+    const t = {}; for (const l of ["ko","en","tr","zh","ar"]) t[l]=d.querySelector(".t-"+l);
+    if (lang==="all"){ for (const l in t){ t[l].style.display = (l==="ko"||l==="en")?"":"none"; t[l].className = (l==="ko"?"":"sub ")+"t-"+l; } }
+    else for (const l in t){ t[l].style.display = l===lang?"":"none"; t[l].className = "t-"+l; }
   });
 }
 
