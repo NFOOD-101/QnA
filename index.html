@@ -371,11 +371,11 @@ const TITLES = {
 };
 const UI = {
  ko:{title:"튀르키예 전시회 Q&A",meta:"튀르키예 전시회",ph:"검색 (한국어 · English · Türkçe)",all:"전체",open:"모두 펼치기",close:"모두 접기",empty:"검색 결과가 없습니다.",foot:"Nfood Co., Ltd. · 튀르키예 전시회 Q&A",
-   note:"※ 뷰티·키즈 젤리는 미 달러(USD) 기준 예상가, 할랄 젤리는 원화(KRW) 기준입니다. PIUM은 인체적용시험 완료 후 가격 책정 예정.",approx:"약 "},
+   note:"※ 모든 가격은 원화(KRW)로 표시합니다. 뷰티·키즈 젤리는 달러 예상가를 2026년 12월 15일 환율(1 USD = 1,339.5원)로 환산한 참고가입니다. PIUM은 인체적용시험 완료 후 가격 책정 예정.",approx:"약 "},
  en:{title:"Trade Fair Q&A | NFOOD",meta:"Trade Fair in Türkiye",ph:"Search (Korean · English · Turkish)",all:"All",open:"Expand all",close:"Collapse all",empty:"No results found.",foot:"Nfood Co., Ltd. · Trade Fair Q&A",
-   note:"※ Beauty and kids jellies: estimated prices in US dollars. Halal jellies: prices in Korean won. PIUM pricing will be set after the human studies are complete.",approx:"approx. "},
+   note:"※ All prices are approximate and shown in US dollars. Halal jelly prices are converted from Korean won at 1 USD = 1,339.5 KRW (15 Dec 2026). PIUM pricing will be set after the human studies are complete.",approx:"approx. "},
  tr:{title:"Fuar Soru-Cevap | NFOOD",meta:"Türkiye Fuarı",ph:"Ara (Korece · İngilizce · Türkçe)",all:"Tümü",open:"Tümünü aç",close:"Tümünü kapat",empty:"Sonuç bulunamadı.",foot:"Nfood Co., Ltd. · Fuar Soru-Cevap",
-   note:"※ Güzellik ve çocuk jölelerinde fiyatlar ABD doları cinsinden tahminidir; helal jölelerde Kore wonu cinsindendir. PIUM fiyatı, insan çalışmaları tamamlandıktan sonra belirlenecektir.",approx:"yakl. "}
+   note:"※ Tüm fiyatlar yaklaşıktır ve Türk lirası olarak gösterilmiştir. 15 Aralık 2026 kuru ile hesaplanmıştır: 1 USD = 51,26 TRY, 1 USD = 1.339,5 KRW. Kesin fiyat sipariş sırasında belirlenir. PIUM fiyatı, insan çalışmaları tamamlandıktan sonra belirlenecektir.",approx:"yakl. "}
 };
 const PW = {
  "피움(PIUM)":["PIUM","PIUM"],"할랄 젤리":["Halal Jelly","Helal Jöle"],"키즈 젤리":["Kids Jelly","Çocuk Jölesi"],"뷰티 젤리":["Beauty Jelly","Güzellik Jölesi"],
@@ -391,6 +391,14 @@ const T = s => (L()!=="ko" && TITLES[s.id]) ? TITLES[s.id][L()] : s.title;
 const W = k => { const v = PW[k]; return (v && L()!=="ko") ? v[L()==="en"?0:1] : k; };
 const PK = k => L()==="ko" ? k : k.replace(/(\d+)개/g, L()==="en"?"$1 sticks":"$1 stick").replace(/(\d+)케이스/g, L()==="en"?"$1 cases":"$1 kutu");
 const PR = v => v.replace(/^약 /, UI[L()].approx);
+// 환율 (2026-12-15 기준): 1 USD = 1,339.5 KRW, 1 USD = 51.2575 TRY
+const RATE = {krw:1339.5, try:51.2575};
+function PRICE(r){
+  if (L()==="ko"){ if (r[4]!=="—") return "₩ "+r[4]; if (r[3]==="—") return "—"; const k=Math.round(parseFloat(r[3].replace(/[^\d.]/g,""))*RATE.krw/10)*10; return "약 ₩ "+k.toLocaleString("ko-KR"); }
+  const usd = r[3]!=="—" ? parseFloat(r[3].replace(/[^\d.]/g,"")) : (r[4]!=="—" ? parseFloat(r[4].replace(/,/g,""))/RATE.krw : null);
+  if (usd===null || isNaN(usd)) return "—";
+  return L()==="en" ? UI.en.approx+"US$ "+usd.toFixed(2) : UI.tr.approx+"₺"+Math.round(usd*RATE.try).toLocaleString("tr-TR");
+}
 function applyUI(){
   const u = UI[L()];
   document.title = u.title;
@@ -410,7 +418,7 @@ function build(){
     if (s.table){
       html += `<section id="${s.id}" data-static><h2>${esc(T(s))}</h2>
         <p class="small">${UI[L()].note}</p>
-        <ul class="plist">${PRICES.map(r=>`<li><div><span class="nm">${esc(W(r[1]))}</span><span class="cat">${esc(W(r[0]))} · ${esc(PK(r[2]))}</span></div><div class="pr">${r[3]!=="—"?"US$ "+PR(r[3]):(r[4]!=="—"?"₩ "+r[4]:"—")}${r[5]?`<small>${esc(W(r[5]))}</small>`:""}</div></li>`).join("")}</ul></section>`;
+        <ul class="plist">${PRICES.map(r=>`<li><div><span class="nm">${esc(W(r[1]))}</span><span class="cat">${esc(W(r[0]))} · ${esc(PK(r[2]))}</span></div><div class="pr">${PRICE(r)}${r[5]?`<small>${esc(W(r[5]))}</small>`:""}</div></li>`).join("")}</ul></section>`;
       continue;
     }
     if (s.ask){
